@@ -1,0 +1,99 @@
+{
+  "vehicle_metadata": {
+    "profile_id": "V75_NissanLeaf2020_40kWh_FWD",
+    "vehicle": "2020 Nissan LEAF 40 kWh (FWD)",
+    "source_note": "Geometry and CG from NHTSA rollover stability measurement report; drivetrain specification from Nissan 2020 press kit.",
+    "test_condition": {
+      "load": "Driver",
+      "measured_total_mass_kg": 1693.71,
+      "mass_source": "NHTSA report total weight 3734.0 lb converted to kg",
+      "cg_height_m": 0.539496,
+      "cg_height_source": "NHTSA measured average 21.24 in",
+      "cg_longitudinal_from_front_axle_m": 1.13665,
+      "cg_lateral_m": -0.020828,
+      "wheelbase_m": 2.70022,
+      "front_track_m": 1.52908,
+      "rear_track_m": 1.53924,
+      "tire_size": "P215/50R17",
+      "cg_rear_axle_distance_m": 1.56357,
+      "hCG_assigned_to_model_m": 0.539496
+    },
+    "oem_powertrain": {
+      "motor": "EM57 AC synchronous motor",
+      "drive": "Front-wheel drive",
+      "battery_nominal_kWh": 40,
+      "motor_peak_power_kW": 110,
+      "motor_peak_torque_Nm": 320.0,
+      "peak_torque_speed_range_rpm": "0-3283",
+      "single_speed_final_drive_ratio": 8.193,
+      "note": "OEM motor specifications are reference metadata only. The current project PMSM dq model is not an identified EM57 model and must not be represented as OEM-equivalent."
+    },
+    "modeling_gaps": [
+      "Yaw moment of inertia not sourced; retained generic project value.",
+      "Front/rear cornering stiffness not sourced; retained generic project values.",
+      "Loaded effective tire rolling radius not sourced; retained generic project value.",
+      "Tire-road friction coefficient is scenario input, not a fixed OEM property.",
+      "OEM peak motor torque and power are metadata only; current PMSM electrical parameters remain unchanged.",
+      "Iz remains a generic mass-scaled project estimate, not a sourced Nissan LEAF yaw inertia.",
+      "B scenario is a separate 2000 kg loaded stress case; A/C/D use NHTSA test mass 1693.71 kg."
+    ],
+    "model_revision": "V75-R1",
+    "load_transfer_model": "Longitudinal quasi-static axle load transfer using measured CG height; no pitch suspension dynamics or lateral left-right load transfer."
+  },
+  "parameters": {
+    "m": 1693.71,
+    "lf": 1.13665,
+    "lr": 1.56357,
+    "gear": 8.193,
+    "vInitial": 16.6666666667,
+    "vTarget": 25.0,
+    "Tmax": 280.0,
+    "mu": 0.85,
+    "socInitial": 0.8,
+    "Iz": 2000.0,
+    "Cf": 45000.0,
+    "Cr": 42000.0,
+    "Rw": 0.32,
+    "eta": 0.95,
+    "Tmin": -180.0,
+    "tauMotor": 0.15,
+    "torqueCapacity": 1.0,
+    "faultTime": 4.0,
+    "grade": 0.0,
+    "Crr": 0.012,
+    "rho": 1.225,
+    "CdA": 0.65,
+    "delay_s": 0.0
+  },
+  "scenarios": [
+    {
+      "name": "A_Normal",
+      "road_csv": "V74_Road.csv",
+      "overrides": {}
+    },
+    {
+      "name": "B_Hill_Load_LowGrip",
+      "road_csv": "V74_Road.csv",
+      "overrides": {
+        "m": 2000.0,
+        "mu": 0.35,
+        "grade": 0.06
+      }
+    },
+    {
+      "name": "C_TorqueFault_Delay",
+      "road_csv": "V74_Road.csv",
+      "overrides": {
+        "faultTime": 4.0,
+        "torqueCapacity": 0.4,
+        "delay_s": 0.3,
+        "tauMotor": 0.45
+      }
+    },
+    {
+      "name": "D_Demag15",
+      "road_csv": "V74_Road.csv",
+      "overrides": {}
+    }
+  ]
+}
