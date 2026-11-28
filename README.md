@@ -19,7 +19,7 @@ A Python desktop application supports parameter configuration, MATLAB execution,
 | C | Motor torque fault and control delay | 0.4012 |
 | D | 15% permanent-magnet demagnetization | 0.3064 |
 
-The archived datasets contain 24,001 samples per case and passed the configured numerical checks. See the [archived simulation check summary](examples/validation_summary.md), which also lists final longitudinal position and final speed.
+The archived datasets contain 24,001 samples per case and passed the configured numerical checks. See the [archived simulation check summary](validation_summary.md), which also lists final longitudinal position and final speed.
 
 The traveled distances differ between cases. In particular, Case B covers a shorter distance in the same simulation window, so RMSE alone should not be used to rank the four cases.
 
